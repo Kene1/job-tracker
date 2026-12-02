@@ -18,5 +18,145 @@
         <button id="new" class="pri">Add application</button>
       </div>
     </header>
+    <div id="tools">
+      <div class="bar">
+        <input
+          type="search"
+          id="q"
+          placeholder="Search company, role, location, notes"
+          aria-label="Search"
+        />
+        <select id="f" aria-label="Filter by status"></select>
+        <select id="s" aria-label="Sort">
+          <option value="new">Newest first</option>
+          <option value="old">Oldest first</option>
+          <option value="co">Company A to Z</option>
+          <option value="sal">Highest salary</option>
+        </select>
+        <div class="seg" role="group" aria-label="View">
+          <button data-v="board" aria-pressed="true">Board</button
+          ><button data-v="table" aria-pressed="false">Table</button>
+        </div>
+      </div>
+    </div>
+    <div id="stats"></div>
+    <main id="main"></main>
+
+    <dialog id="dlg">
+      <h2 id="dt">Add application</h2>
+      <form id="form">
+        <div class="g">
+          <label>Company<input name="company" required /></label>
+          <label>Role<input name="role" required /></label>
+          <label
+            >Location<input
+              name="location"
+              placeholder="Berlin, remote, hybrid"
+          /></label>
+          <label
+            >Job link<input name="url" type="url" placeholder="https://"
+          /></label>
+          <label>Status<select name="status" id="fs"></select></label>
+          <label>Date applied<input name="date" type="date" /></label>
+          <label
+            >Salary min (EUR per year)<input
+              name="smin"
+              type="number"
+              min="0"
+              step="1000"
+          /></label>
+          <label
+            >Salary max (EUR per year)<input
+              name="smax"
+              type="number"
+              min="0"
+              step="1000"
+          /></label>
+          <label
+            >German required<select name="german">
+              <option value="">Not stated</option>
+              <option>None</option>
+              <option>A2</option>
+              <option>B1</option>
+              <option>B2</option>
+              <option>C1</option>
+              <option>C2</option>
+            </select></label
+          >
+          <label
+            >Visa or Blue Card sponsorship<select name="visa">
+              <option value="">Not stated</option>
+              <option>Yes</option>
+              <option>No</option>
+              <option>Unclear</option>
+            </select></label
+          >
+          <label class="w"
+            >Notes<textarea name="notes" rows="3"></textarea>
+          </label>
+        </div>
+        <h2 style="margin-top: 16px; font-size: 16px">Interview log</h2>
+        <div id="ivs"></div>
+        <button type="button" id="addiv" class="sm">Add interview</button>
+        <div class="acts">
+          <button type="button" id="del" class="danger">Delete</button>
+          <div>
+            <button type="button" id="cancel">Cancel</button
+            ><button type="submit" class="pri">Save application</button>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="dd">
+      <h2>Export and import</h2>
+      <p style="margin: 0 0 8px; color: var(--mu); font-size: 13px">
+        Your data lives in this browser. Copy the JSON somewhere safe, and paste
+        it back here to restore it.
+      </p>
+      <textarea
+        id="box"
+        rows="12"
+        style="
+          width: 100%;
+          font: 12px monospace;
+          background: var(--bg);
+          color: var(--tx);
+          border: 1px solid var(--bd);
+          border-radius: 6px;
+          padding: 8px;
+        "
+        aria-label="Data"
+      ></textarea>
+      <p
+        id="msg"
+        role="status"
+        style="
+          min-height: 1.4em;
+          margin: 6px 0;
+          font-size: 13px;
+          color: var(--mu);
+        "
+      ></p>
+      <div class="acts">
+        <div>
+          <button id="xj">Show JSON</button><button id="xc">Show CSV</button
+          ><button id="cp">Copy</button>
+        </div>
+        <div>
+          <button id="im">Merge pasted JSON</button
+          ><button id="ir" class="danger">Replace with pasted JSON</button>
+        </div>
+      </div>
+      <div class="acts">
+        <label style="margin: 0"
+          >Or load a .json file<input
+            type="file"
+            id="file"
+            accept=".json,application/json"
+            style="border: 0; background: none; padding: 4px 0" /></label
+        ><button id="dclose">Close</button>
+      </div>
+    </dialog>
   </body>
 </html>
