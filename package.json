@@ -1,0 +1,12 @@
+{
+  "name": "job-tracker",
+  "version": "1.0.0",
+  "description": "An application that tracks the status of job applications",
+  "license": "ISC",
+  "author": "Keneilwe",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
