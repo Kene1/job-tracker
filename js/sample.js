@@ -57,14 +57,14 @@ export const sampleApps = () => [
     status: "Saved",
     location: "Remote",
   }),
-  a(6, 30, {
+  a(5, 30, {
     company: "Brightminds Software",
     role: "Web developer",
     status: "Offer",
     location: "Remote",
     smin: 45000,
     smax: 50000,
-    touched: 2,
+    touched: 1,
     interviews: [
       { date: ago(24), who: "Recruiter", notes: "Screening call" },
       { date: ago(16), who: "Tech lead", notes: "Take-home review" },
