@@ -1,3 +1,5 @@
+import { storage } from "./storage.js";
+
 const STATUSES = ["Saved", "Applied", "Interview", "Offer", "Rejected"];
 const state = {
   apps: storage.load(),
@@ -47,4 +49,4 @@ function dispatch(a) {
   listeners.forEach((fn) => fn(state));
 }
 
-export { state, dispatch, STATUSES };
+export { subscribe, state, dispatch, STATUSES };

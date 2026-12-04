@@ -3,6 +3,7 @@ import { render } from "./render.js";
 import { openForm, initForm } from "./form.js";
 import { initData } from "./data.js";
 import { $ } from "./utils.js";
+import { sampleApps } from "./sample.js";
 
 // 1. Re-render whenever state changes
 subscribe(render);
@@ -56,6 +57,7 @@ main.addEventListener("dragover", (e) => {
 main.addEventListener("drop", (e) => {
   /* same */
 });
+$("#sample").onclick = () => dispatch({ type: "merge", apps: sampleApps() });
 
 // 5. Initialise the other modules, then draw the first frame
 initForm();

@@ -11,8 +11,6 @@ export function toCSV(apps) {
     "url",
     "smin",
     "smax",
-    "german",
-    "visa",
     "notes",
     "interviews",
   ];

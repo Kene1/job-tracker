@@ -33,8 +33,7 @@ function tags(a) {
     a.date && `<span class="tag">Applied ${shortDate(a.date)}</span>`,
     a.location && `<span class="tag">${esc(a.location)}</span>`,
     pay(a) && `<span class="tag">${pay(a)}</span>`,
-    a.german && `<span class="tag">German ${esc(a.german)}</span>`,
-    a.visa && `<span class="tag">Visa: ${esc(a.visa)}</span>`,
+    ,
     a.interviews?.length &&
       `<span class="tag">${a.interviews.length} interview${a.interviews.length > 1 ? "s" : ""}</span>`,
     stale(a) && `<span class="tag warn">Follow up</span>`,
@@ -58,7 +57,7 @@ const board = (L) =>
   }).join("")}</div>`;
 
 const table = (L) =>
-  `<div class="tw"><table><thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Applied</th><th>Salary</th><th>German</th><th>Visa</th><th></th></tr></thead><tbody>${
+  `<div class="tw"><table><thead><tr><th>Company</th><th>Role</th><th>Status</th><th>Applied</th><th>Salary</th></tr></thead><tbody>${
     L.map(
       (a) =>
         `<tr><td>${a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener noreferrer">${esc(a.company)}</a>` : esc(a.company)}${stale(a) ? ' <span class="tag warn">Follow up</span>' : ""}</td><td>${esc(a.role)}</td><td ${colour(a.status)}><span class="dot"></span>${a.status}</td><td>${shortDate(a.date)}</td><td>${pay(a)}</td><td>${esc(a.german)}</td><td>${esc(a.visa)}</td><td><button class="sm" data-edit="${a.id}">Edit</button></td></tr>`,

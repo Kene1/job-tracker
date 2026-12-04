@@ -1,5 +1,5 @@
 const KEY = "job-tracker-v1";
-const storage = {
+export const storage = {
   load() {
     try {
       return JSON.parse(localStorage.getItem(KEY)) || [];
